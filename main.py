@@ -52,7 +52,7 @@ Base.metadata.create_all(bind=engine)
 REF_FILE = "voz_ref.wav"
 USER_FILE = "voz_user.wav"
 DEVICE = "cuda" if torch.cuda.is_available() else "cpu"
-MODEL_URL = "http://localhost:11434/v1/chat/completions"
+MODEL_URL = "http://localhost:11434/api/generate"
 TEMAS = ["Verb to be", "Present Simple", "The verb can", "Future Perfect"]
 usadas = set()
 
@@ -86,16 +86,17 @@ app.add_middleware(
 
 # === Función para generar oraciones desde Ollama ===
 def generar_oracion_tema(tema: str):
-    prompt = f"Generate ONE very short and simple English sentence (A1–A2 level) for the topic '{tema}'. Example: 'He is happy.' or 'I can run fast.' Avoid repetition or complex words."
+    prompt = f"Generate ONE short and simple English sentence for the topic '{tema}' suitable for A1–A2 learners. Use only very basic words and simple grammar. Avoid repetition of sentences and complex words. Capitalize the first letter and end with a period. Example: 'He is happy.' or 'I can run fast.'"
     try:
         response = requests.post(MODEL_URL, json={
             "model": "gemma:2b-instruct",
-            "messages": [{"role": "user", "content": prompt}],
-            "temperature": 0.8
+            "prompt": prompt,
+            "temperature": 0.8,
+            "stream": False
         })
         response.raise_for_status()
         data = response.json()
-        frase = data["choices"][0]["message"]["content"].strip()
+        frase = data.get("response", "").strip()
 
         frase = re.sub(r'[*"`]', '', frase).strip()
         frase = frase[0].upper() + frase[1:]

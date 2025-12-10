@@ -1,16 +1,28 @@
 fastapi==0.95.2
 uvicorn==0.22.0
+
+# ORM y DB
 sqlalchemy==2.0.18
+psycopg2-binary
+
+# Utilidades HTTP
 requests==2.28.1
+
+# Machine Learning
 torch==2.1.0
 transformers==4.31.0
+
+# Audio processing
 pydub==0.25.1
 gTTS==2.3.1
 soundfile==0.12.1
 numpy==1.25.1
-noisereduce==3.0.3  # Esta es la versión compatible con Python 3.10
-python-dotenv==0.21.0
-pydantic[email]  # Esto instalará Pydantic con las dependencias necesarias para trabajar con correo electrónico
+noisereduce==3.0.3
 librosa
+
+# Validaciones y forms
+pydantic[email]
 python-multipart
-psycopg2-binary
+
+# Configuración ambiente
+python-dotenv==0.21.0
